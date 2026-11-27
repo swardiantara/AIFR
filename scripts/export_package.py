@@ -41,6 +41,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 CUTOFF = "26 November 2026"
+REPO_URL = "https://github.com/swardiantara/AIFR"
+# Stored byte for byte by git (no CRLF/LF conversion), so SHA256SUMS.txt verifies after a clone.
+GITATTRIBUTES = "* -text\n"
 
 DATA_FILES = [
     "data/coding.csv",
@@ -78,6 +81,7 @@ FIGURE_FILES = [
     "paper/figures/heatmap.png",
     "paper/figures/sides.pdf",
     "paper/figures/sides.png",
+    "LICENSE",
 ]
 # Outputs of score.py that must be reproduced byte for byte.
 REPRODUCED = ["data/scores.csv", "data/criterion_summary.csv",
@@ -183,8 +187,9 @@ def readme(version: str) -> str:
     return f"""# AIFR evidence package, version {version}
 
 Evidence package of the paper *Measuring the Forensic Readiness of Generative AI Platforms:
-A Rubric and a Documentary Audit of 12 Platforms* (working title; see the paper for the
-authors and the final title).
+A Rubric and a Documentary Audit of 12 Platforms*.
+
+Repository: {REPO_URL}
 
 The package contains the data needed to check every score of the documentary audit against
 its source, and the scripts that produced the derived results. Coding cut-off date: {CUTOFF}.
@@ -208,7 +213,9 @@ not necessarily "not implemented".
 | `data/scores.csv`, `criterion_summary.csv`, `scanlon_summary.csv`, `sensitivity.txt` | Derived results (index, subtotals, user and investigator sides, sensitivity analysis) |
 | `scripts/` | Archiving, search, coding-check, scoring, figure, and table scripts, and this export script |
 | `paper/figures/` | The figures of Section 6 |
-| `SHA256SUMS.txt` | SHA-256 of every file in the package |
+| `SHA256SUMS.txt` | SHA-256 of every file in the package; check with `sha256sum -c SHA256SUMS.txt` |
+| `LICENSE` | Apache License 2.0 |
+| `.gitattributes` | Keeps git from changing line endings, so that the checksums hold after a clone |
 
 ## The archived documents are not redistributed
 
@@ -244,8 +251,11 @@ re-examine the coding.
 
 ## License and citation
 
-TODO (author): license of the data and of the scripts, and the citation (arXiv identifier and
-Zenodo DOI) once published.
+The data and the scripts are released under the Apache License 2.0 (`LICENSE`). The quotes
+in the coding sheets remain the text of the providers and are included as short verbatim
+excerpts for verification only.
+
+Citation: please cite the paper (arXiv identifier to be added after posting).
 """
 
 
@@ -263,14 +273,16 @@ def main() -> None:
         shutil.rmtree(out)
     out.mkdir(parents=True)
     copied = copy_files(out)
-    (out / "README.md").write_text(readme(args.version), encoding="utf-8")
+    (out / "README.md").write_text(readme(args.version), encoding="utf-8", newline="\n")
+    (out / ".gitattributes").write_bytes(GITATTRIBUTES.encode("ascii"))
     errors = reproduce(out) + scan_privacy(out)
     if errors:
         sys.exit("package checks failed:\n  " + "\n  ".join(errors))
     # score.py also wrote its LaTeX tables into the package; keep them, then hash everything.
     files = sorted(p for p in out.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
     sums = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out).as_posix()}" for p in files]
-    (out / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8")
+    # LF line endings on every OS: `sha256sum -c` cannot read CRLF lines.
+    (out / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8", newline="\n")
     for d in out.rglob("__pycache__"):
         shutil.rmtree(d)
     zpath = DIST / f"{name}.zip"

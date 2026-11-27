@@ -3,6 +3,8 @@
 Evidence package of the paper *Measuring the Forensic Readiness of Generative AI Platforms:
 A Rubric and a Documentary Audit of 12 Platforms*.
 
+Repository: https://github.com/swardiantara/AIFR
+
 The package contains the data needed to check every score of the documentary audit against
 its source, and the scripts that produced the derived results. Coding cut-off date: 26 November 2026.
 All scores describe the public documentation in force on that date, i.e., **stated readiness**.
@@ -25,7 +27,9 @@ not necessarily "not implemented".
 | `data/scores.csv`, `criterion_summary.csv`, `scanlon_summary.csv`, `sensitivity.txt` | Derived results (index, subtotals, user and investigator sides, sensitivity analysis) |
 | `scripts/` | Archiving, search, coding-check, scoring, figure, and table scripts, and this export script |
 | `paper/figures/` | The figures of Section 6 |
-| `SHA256SUMS.txt` | SHA-256 of every file in the package |
+| `SHA256SUMS.txt` | SHA-256 of every file in the package; check with `sha256sum -c SHA256SUMS.txt` |
+| `LICENSE` | Apache License 2.0 |
+| `.gitattributes` | Keeps git from changing line endings, so that the checksums hold after a clone |
 
 ## The archived documents are not redistributed
 
@@ -61,5 +65,8 @@ re-examine the coding.
 
 ## License and citation
 
-TODO (author): license of the data and of the scripts, and the citation (arXiv identifier and
-Zenodo DOI) once published.
+The data and the scripts are released under the Apache License 2.0 (`LICENSE`). The quotes
+in the coding sheets remain the text of the providers and are included as short verbatim
+excerpts for verification only.
+
+Citation: please cite the paper (arXiv identifier to be added after posting).
