@@ -1,0 +1,5 @@
+all 18 rows: tau-b = 0.923; rank changes: Claude 2->4, ChatGPT 4->6, Gemini 4->6, Gemini Ent. 7->8, Microsoft Copilot Ent.* 2->1, Perplexity Ent.* 7->3
+consumer, first-party (9 rows): tau-b = 1.000; rank changes: none
+consumer, third-party (3 rows): tau-b = 1.000; rank changes: none
+enterprise, first-party (4 rows): tau-b = 1.000; rank changes: none
+enterprise rows (6): tau-b = 0.786; rank changes: ChatGPT Ent. 3->4, Gemini Ent. 4->5, Microsoft Copilot Ent.* 2->1, Perplexity Ent.* 4->3

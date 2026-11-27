@@ -1,0 +1,19 @@
+platform,tier,label,group,R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12,R13,R14,R15,A,B,C,D,E,user,inv,user_pct,inv_pct,index,weighted,r1_zero
+claude,consumer,Claude,first-party,2,0,0,0,0,1,0,1,2,2,1,2,0,2,2,2,1,1,7,4,5,10,25.0,100.0,15,19,0
+chatgpt,consumer,ChatGPT,first-party,2,0,0,0,0,0,1,1,2,2,1,1,0,2,2,2,0,2,6,4,5,9,25.0,90.0,14,18,0
+gemini,consumer,Gemini,first-party,2,1,0,0,0,0,0,1,2,2,1,2,0,1,2,3,0,1,7,3,5,9,25.0,90.0,14,18,0
+metaai,consumer,Meta AI,first-party,2,0,0,0,0,0,0,0,1,1,1,1,0,2,2,2,0,0,4,4,3,7,15.0,70.0,10,12,0
+grok,consumer,Grok,first-party,2,0,0,0,0,0,0,0,1,2,1,1,0,2,0,2,0,0,5,2,3,6,15.0,60.0,9,11,0
+kimi,consumer,Kimi,first-party,1,0,0,0,0,1,0,0,1,1,1,1,0,1,0,1,1,0,4,1,3,4,15.0,40.0,7,9,0
+deepseek,consumer,DeepSeek,first-party,1,0,0,0,0,0,0,0,1,1,1,1,0,1,0,1,0,0,4,1,2,4,10.0,40.0,6,7,0
+doubao,consumer,Doubao,first-party,1,0,0,0,0,0,0,0,1,1,1,1,0,1,0,1,0,0,4,1,2,4,10.0,40.0,6,7,0
+qwen,consumer,Qwen,first-party,1,0,0,0,0,0,0,0,1,1,1,1,0,1,0,1,0,0,4,1,2,4,10.0,40.0,6,7,0
+copilot,consumer,Microsoft Copilot*,third-party,2,1,0,0,0,0,1,0,1,1,1,1,0,1,2,3,0,1,4,3,5,6,25.0,60.0,11,15,0
+perplexity,consumer,Perplexity*,third-party,2,0,0,0,0,0,0,0,1,2,1,1,0,1,0,2,0,0,5,1,3,5,15.0,50.0,8,10,0
+dola,consumer,Dola*,third-party,1,0,0,0,0,0,0,0,1,1,1,1,0,1,0,1,0,0,4,1,2,4,10.0,40.0,6,7,0
+claude,enterprise,Claude Ent.,first-party,2,1,0,0,0,1,0,1,2,2,1,1,2,2,2,3,1,1,6,6,8,9,40.0,90.0,17,22,0
+chatgpt,enterprise,ChatGPT Ent.,first-party,2,1,0,0,0,0,1,1,1,2,1,0,1,2,2,3,0,2,4,5,7,7,35.0,70.0,14,19,0
+gemini,enterprise,Gemini Ent.,first-party,2,1,0,0,0,1,0,0,2,1,1,0,2,1,2,3,1,0,4,5,7,6,35.0,60.0,13,17,0
+doubao,enterprise,Doubao Ent.,first-party,0,0,0,0,0,0,0,0,1,1,1,0,1,1,0,0,0,0,3,2,2,3,10.0,30.0,5,5,1
+copilot,enterprise,Microsoft Copilot Ent.*,third-party,2,0,0,2,0,1,2,0,1,1,1,0,2,1,2,2,3,2,3,5,10,5,50.0,50.0,15,22,0
+perplexity,enterprise,Perplexity Ent.*,third-party,1,0,2,0,0,1,2,1,1,1,1,0,2,1,0,1,3,3,3,3,10,3,50.0,30.0,13,20,0
